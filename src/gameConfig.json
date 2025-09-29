@@ -1,0 +1,65 @@
+{
+  "screenSize": {
+    "width": {
+      "value": 1152,
+      "type": "number",
+      "description": "Screen width"
+    },
+    "height": {
+      "value": 768,
+      "type": "number",
+      "description": "Screen height"
+    }
+  },
+  "debugConfig": {
+    "debug": {
+      "value": false,
+      "type": "boolean",
+      "description": "Enable debug mode"
+    }
+  },
+  "renderConfig": {
+    "pixelArt": {
+      "value": true,
+      "type": "boolean",
+      "description": "Whether to enable pixel art rendering"
+    }
+  },
+  "gameplayConfig": {
+    "playerSpeed": {
+      "value": 300,
+      "type": "number",
+      "description": "Player movement speed"
+    },
+    "bulletSpeed": {
+      "value": 500,
+      "type": "number",
+      "description": "Bullet movement speed"
+    },
+    "enemySpeed": {
+      "value": 50,
+      "type": "number",
+      "description": "Enemy movement speed"
+    },
+    "enemyDropSpeed": {
+      "value": 30,
+      "type": "number",
+      "description": "Enemy descent speed"
+    },
+    "fireRate": {
+      "value": 300,
+      "type": "number",
+      "description": "Fire rate cooldown in milliseconds"
+    },
+    "playerLives": {
+      "value": 3,
+      "type": "number",
+      "description": "Player starting lives"
+    },
+    "scorePerHit": {
+      "value": 100,
+      "type": "number",
+      "description": "Points awarded per enemy hit"
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "fonts": {
+    "files": [
+      {
+        "url": "assets/fronts/retro-pixel-arcade.otf.woff2",
+        "type": "font",
+        "key": "RetroPixel",
+        "fontType": "opentype"
+      },
+      {
+        "url": "assets/fronts/supercell-magic_0.ttf",
+        "type": "font",
+        "key": "SupercellMagic",
+        "fontType": "opentype"
+      }
+    ]
+  },
+  "game_sprites": {
+    "files": [
+      {
+        "type": "image",
+        "key": "buttplug_hero",
+        "url": "https://cdn-game-mcp.gambo.ai/c332ad8b-ec9a-4c8a-b3a5-cddd4c34b084/uploads/c332ad8b-ec9a-4c8a-b3a5-cddd4c34b084.png"
+      },
+      {
+        "type": "image", 
+        "key": "enemy_butt",
+        "url": "https://cdn-game-mcp.gambo.ai/df4c0b99-5697-41c4-b5b4-b449bbfe5a11/uploads/df4c0b99-5697-41c4-b5b4-b449bbfe5a11.png"
+      }
+    ]
+  },
+  "backgrounds": {
+    "files": [
+      {
+        "type": "image",
+        "key": "space_background",
+        "url": "https://cdn-game-mcp.gambo.ai/a6ceb4d7-4013-40a3-bd1a-9a1e53b68ca9/images/space_background.png"
+      }
+    ]
+  },
+  "ui_images": {
+    "files": [
+      {
+        "type": "image",
+        "key": "game_title",
+        "url": "https://cdn-game-mcp.gambo.ai/09f0e394-e5aa-4d84-871a-5d4b29e909f9/images/game_title.png"
+      }
+    ]
+  },
+  "sound_effects": {
+    "files": [
+      {
+        "type": "audio",
+        "key": "shoot_sound",
+        "url": "https://cdn-game-mcp.gambo.ai/29ab886c-f6f9-4f62-bd36-69675e3906af/sound_effects/shoot_sound.mp3"
+      },
+      {
+        "type": "audio",
+        "key": "enemy_hit_sound",
+        "url": "https://cdn-game-mcp.gambo.ai/0dc284e6-8450-408a-8904-92a844a5d728/sound_effects/enemy_hit_sound.mp3"
+      },
+      {
+        "type": "audio",
+        "key": "game_over_sound",
+        "url": "https://cdn-game-mcp.gambo.ai/2280d506-6a90-4098-bb56-27c90fea6778/sound_effects/game_over_sound.mp3"
+      },
+      {
+        "type": "audio",
+        "key": "ui_click_sound",
+        "url": "https://cdn-game-mcp.gambo.ai/5f160b5c-88bb-498a-bdd9-c15db87906e4/sound_effects/ui_click_sound.mp3"
+      },
+      {
+        "type": "audio",
+        "key": "fart_shoot_sound",
+        "url": "https://cdn-game-mcp.gambo.ai/a0a73b15-b813-45e0-bb8f-c7a793a2876b/sound_effects/fart_shoot_sound.mp3"
+      }
+    ]
+  },
+  "background_musics": {
+    "files": [
+      {
+        "type": "audio",
+        "key": "retro_space_theme",
+        "url": "https://cdn-game-mcp.gambo.ai/05fc8269-7d57-4eb0-a83f-6c1e17d09b05/music/retro_space_theme.wav"
+      }
+    ]
+  },
+  "meta": {
+    "app": "Gambo AI",
+    "version": 1,
+    "showAllFilesInBlocks": false
+  }
+}

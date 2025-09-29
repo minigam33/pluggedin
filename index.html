@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/x-icon" href="/assets/cursors/PLUG.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BERADOGE: PLUGGED IN - Retro Space Game</title>
+    <script type="module" src="/src/main.js"></script>
+
+    <!-- Google Fonts per il font retro -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+
+    <!-- Google AdSense -->
+    <script
+      async
+      data-adbreak-test="on"
+      crossorigin="anonymous"
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=pub-3086347538258327"
+    ></script>
+    <script>
+      window.adsbygoogle = window.adsbygoogle || []
+      var adBreak = (adConfig = function (o) {
+        adsbygoogle.push(o)
+      })
+      adConfig({ sound: "on", preloadAdBreaks: "on" })
+    </script>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: linear-gradient(45deg, #0a0a0a, #1a1a2e, #16213e, #0f0f23);
+        background-size: 400% 400%;
+        animation: gradientShift 8s ease infinite;
+        font-family: 'Press Start 2P', monospace;
+        color: #00ff00;
+        overflow-x: hidden;
+        min-height: 100vh;
+      }
+
+
+      @keyframes gradientShift {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+      }
+
+      /* Stelle animate */
+      .stars {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      .star {
+        position: absolute;
+        background: white;
+        border-radius: 50%;
+        animation: twinkle 2s infinite;
+      }
+
+      @keyframes twinkle {
+        0%, 100% { opacity: 0.3; transform: scale(1); }
+        50% { opacity: 1; transform: scale(1.2); }
+      }
+
+      /* Header */
+      .header {
+        position: relative;
+        z-index: 10;
+        text-align: center;
+        padding: 0.5rem 1rem 0.1rem 1rem;
+        background: rgba(0, 0, 0, 0.8);
+        border-bottom: 3px solid #00ff00;
+        box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+      }
+
+      .game-title {
+        font-family: 'Orbitron', monospace;
+        font-size: clamp(1.5rem, 6vw, 3rem);
+        font-weight: 900;
+        color: #00ff00;
+        text-shadow: 
+          0 0 10px #00ff00,
+          0 0 20px #00ff00,
+          0 0 30px #00ff00;
+        margin-bottom: 0.5rem;
+        animation: glow 2s ease-in-out infinite alternate;
+      }
+
+      @keyframes glow {
+        from { text-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00, 0 0 30px #00ff00; }
+        to { text-shadow: 0 0 20px #00ff00, 0 0 30px #00ff00, 0 0 40px #00ff00; }
+      }
+
+      .subtitle {
+        font-size: clamp(0.6rem, 2.5vw, 1rem);
+        color: #ffffff;
+        margin-bottom: 0.5rem;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+      }
+
+      .play-button {
+        display: inline-block;
+        background: linear-gradient(45deg, #00ff00, #00cc00);
+        color: #000;
+        padding: 1rem 2rem;
+        font-family: 'Press Start 2P', monospace;
+        font-size: 1rem;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        box-shadow: 
+          0 4px 15px rgba(0, 255, 0, 0.4),
+          inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .play-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 
+          0 6px 20px rgba(0, 255, 0, 0.6),
+          inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        background: linear-gradient(45deg, #00ff00, #00ff44);
+      }
+
+      .play-button:active {
+        transform: translateY(0);
+      }
+
+      .play-button::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+        transition: left 0.5s;
+      }
+
+      .play-button:hover::before {
+        left: 100%;
+      }
+
+      /* Controls Display */
+      .controls-display {
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem;
+        margin-top: 0.5rem;
+        flex-wrap: wrap;
+      }
+
+      .control-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background: rgba(0, 255, 0, 0.1);
+        padding: 0.5rem 0.8rem;
+        border: 2px solid #00ff00;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+        transition: all 0.3s ease;
+      }
+
+      .control-item:hover {
+        background: rgba(0, 255, 0, 0.2);
+        box-shadow: 0 0 15px rgba(0, 255, 0, 0.5);
+        transform: translateY(-2px);
+      }
+
+      .control-key {
+        font-family: 'Press Start 2P', monospace;
+        font-size: 1rem;
+        color: #00ff00;
+        text-shadow: 0 0 5px #00ff00;
+        margin-bottom: 0.3rem;
+      }
+
+      .control-desc {
+        font-family: 'Press Start 2P', monospace;
+        font-size: 0.7rem;
+        color: #ffffff;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+      }
+
+      /* Scroll Arrow */
+      .scroll-arrow {
+        text-align: center;
+        padding: 2rem 0;
+      }
+
+      .arrow-down {
+        font-size: 3rem;
+        color: #00ff00;
+        text-shadow: 0 0 20px #00ff00;
+        animation: bounce 2s infinite;
+        margin-bottom: 1rem;
+      }
+
+      .scroll-text {
+        font-family: 'Press Start 2P', monospace;
+        font-size: 0.8rem;
+        color: #ffffff;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes bounce {
+        0%, 20%, 50%, 80%, 100% {
+          transform: translateY(0);
+        }
+        40% {
+          transform: translateY(-10px);
+        }
+        60% {
+          transform: translateY(-5px);
+        }
+      }
+
+      @keyframes pulse {
+        0%, 100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.5;
+        }
+      }
+
+      /* Game Container */
+      #game-canvas {
+        display: block;
+        margin: 0 auto;
+      }
+
+      /* View Counter */
+      .view-counter {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: rgba(0, 0, 0, 0.8);
+        border: 2px solid #00ff00;
+        border-radius: 10px;
+        padding: 0.8rem 1.2rem;
+        box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+        z-index: 1000;
+        animation: counterGlow 3s ease-in-out infinite alternate;
+      }
+
+      .counter-text {
+        font-family: 'Press Start 2P', monospace;
+        font-size: 0.7rem;
+        color: #00ff00;
+        text-shadow: 0 0 5px #00ff00;
+      }
+
+      #view-count {
+        color: #ffffff;
+        font-weight: bold;
+      }
+
+      @keyframes counterGlow {
+        from { box-shadow: 0 0 20px rgba(0, 255, 0, 0.3); }
+        to { box-shadow: 0 0 30px rgba(0, 255, 0, 0.6); }
+      }
+
+      /* Game Info */
+      .game-info {
+        margin-top: 2rem;
+        text-align: center;
+        background: rgba(0, 0, 0, 0.8);
+        padding: 2rem;
+        border-radius: 15px;
+        border: 2px solid #00ff00;
+        box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+      }
+
+      .info-title {
+        font-size: 1.5rem;
+        color: #00ff00;
+        margin-bottom: 1rem;
+        text-shadow: 0 0 10px #00ff00;
+      }
+
+      .controls {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+
+      .control-item {
+        background: rgba(0, 255, 0, 0.1);
+        padding: 1rem;
+        border-radius: 8px;
+        border: 1px solid #00ff00;
+      }
+
+      .control-key {
+        font-weight: bold;
+        color: #00ff00;
+        font-size: 1.2rem;
+      }
+
+      .control-desc {
+        color: #ffffff;
+        font-size: 0.8rem;
+        margin-top: 0.5rem;
+      }
+
+      /* Footer */
+      .footer {
+        text-align: center;
+        padding: 2rem;
+        background: rgba(0, 0, 0, 0.9);
+        border-top: 2px solid #00ff00;
+        margin-top: 2rem;
+      }
+
+      .footer-text {
+        color: #ffffff;
+        font-size: 0.8rem;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .header {
+          padding: 1rem 0.5rem;
+        }
+        
+        .game-container {
+          margin: 1rem auto;
+          padding: 0 0.5rem;
+        }
+        
+        .game-wrapper {
+          padding: 0.5rem;
+        }
+        
+        .controls {
+          grid-template-columns: 1fr;
+        }
+        
+        .control-item {
+          padding: 0.8rem;
+        }
+      }
+
+      /* Loading Animation */
+      .loading {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #000;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+        flex-direction: column;
+      }
+
+      .loading-text {
+        color: #00ff00;
+        font-size: 1.5rem;
+        text-shadow: 0 0 10px #00ff00;
+        position: absolute;
+        top: calc(50% - 30px);
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+
+      .loading-bar {
+        width: 300px;
+        height: 20px;
+        background: rgba(0, 255, 0, 0.2);
+        border: 2px solid #00ff00;
+        border-radius: 10px;
+        overflow: hidden;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+
+      .loading-progress {
+        height: 100%;
+        background: linear-gradient(90deg, #00ff00, #00cc00);
+        width: 0%;
+        transition: width 0.3s ease;
+        box-shadow: 0 0 10px #00ff00;
+      }
+
+      /* Pulsing effect for game area */
+      .game-wrapper {
+        animation: pulse 3s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        0%, 100% { box-shadow: 0 0 30px rgba(0, 255, 0, 0.5), inset 0 0 30px rgba(0, 255, 0, 0.1); }
+        50% { box-shadow: 0 0 40px rgba(0, 255, 0, 0.7), inset 0 0 40px rgba(0, 255, 0, 0.2); }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Loading Screen -->
+    <div class="loading" id="loading">
+      <div class="loading-text">BUTTS LOADING...</div>
+      <div class="loading-bar">
+        <div class="loading-progress" id="loading-progress"></div>
+      </div>
+    </div>
+
+    <!-- Animated Stars Background -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Header -->
+    <header class="header">
+      <h1 class="game-title">BERADOGE: PLUGGED IN</h1>
+      <p class="subtitle">Plug the asses and win!</p>
+      <div class="controls-display">
+        <div class="control-item">
+          <span class="control-key">← →</span>
+          <span class="control-desc">MOVE</span>
+        </div>
+        <div class="control-item">
+          <span class="control-key">SPACE</span>
+          <span class="control-desc">SHOOT</span>
+        </div>
+        <div class="control-item">
+          <span class="control-key">ENTER</span>
+          <span class="control-desc">START</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Scroll Arrow -->
+    <div class="scroll-arrow">
+      <div class="arrow-down">↓</div>
+      <div class="scroll-text">SCROLL DOWN TO PLAY</div>
+    </div>
+
+    <!-- Game Container -->
+    <canvas id="game-canvas"></canvas>
+
+    <!-- View Counter -->
+    <div class="view-counter">
+      <div class="counter-text">Views: <span id="view-count">0</span></div>
+    </div>
+
+
+    <script>
+      // Create animated stars
+      function createStars() {
+        const starsContainer = document.getElementById('stars');
+        const numStars = 100;
+        
+        for (let i = 0; i < numStars; i++) {
+          const star = document.createElement('div');
+          star.className = 'star';
+          star.style.left = Math.random() * 100 + '%';
+          star.style.top = Math.random() * 100 + '%';
+          star.style.width = Math.random() * 3 + 1 + 'px';
+          star.style.height = star.style.width;
+          star.style.animationDelay = Math.random() * 2 + 's';
+          star.style.animationDuration = (Math.random() * 3 + 1) + 's';
+          starsContainer.appendChild(star);
+        }
+      }
+
+      // Loading simulation
+      function simulateLoading() {
+        const progressBar = document.getElementById('loading-progress');
+        const loadingScreen = document.getElementById('loading');
+        let progress = 0;
+        let loadingComplete = false;
+        
+        const interval = setInterval(() => {
+          progress += Math.random() * 15;
+          if (progress > 100) progress = 100;
+          progressBar.style.width = progress + '%';
+          
+          if (progress >= 100 && !loadingComplete) {
+            loadingComplete = true;
+            clearInterval(interval);
+            
+            // Wait for user interaction before finishing loading
+            const finishLoading = () => {
+              // Play fart sound when loading completes
+              if (fartSound) {
+                fartSound.currentTime = 0;
+                fartSound.play().catch(e => console.log('Could not play sound:', e));
+              } else {
+                const tempSound = new Audio('/assets/fart.MP3');
+                tempSound.volume = 1.0;
+                tempSound.play().catch(e => console.log('Could not play sound:', e));
+              }
+              
+              setTimeout(() => {
+                loadingScreen.style.opacity = '0';
+                setTimeout(() => {
+                  loadingScreen.style.display = 'none';
+                }, 500);
+              }, 500);
+            };
+            
+            // Show "Click to continue" message
+            const continueText = document.createElement('div');
+            continueText.innerHTML = 'CLICK TO CONTINUE';
+            continueText.style.cssText = `
+              position: absolute;
+              top: 60%;
+              left: 50%;
+              transform: translate(-50%, -50%);
+              color: #00ff00;
+              font-family: 'Press Start 2P', monospace;
+              font-size: 1.2rem;
+              text-shadow: 0 0 10px #00ff00;
+              animation: glow 1s ease-in-out infinite alternate;
+              cursor: pointer;
+              transition: all 0.3s ease;
+            `;
+            loadingScreen.appendChild(continueText);
+            
+            let clickCount = 0;
+            const maxTrolls = 3;
+            
+            // Troll click handler
+            const trollClickHandler = (e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              clickCount++;
+              
+              // Play fart sound on EVERY click
+              if (fartSound) {
+                fartSound.currentTime = 0;
+                fartSound.play().catch(e => console.log('Could not play sound:', e));
+              } else {
+                const tempSound = new Audio('/assets/fart.MP3');
+                tempSound.volume = 1.0;
+                tempSound.play().catch(e => console.log('Could not play sound:', e));
+              }
+              
+              if (clickCount < maxTrolls) {
+                // Move text to random position
+                const randomTop = Math.random() * 60 + 20; // 20% to 80%
+                const randomLeft = Math.random() * 60 + 20; // 20% to 80%
+                
+                continueText.style.top = randomTop + '%';
+                continueText.style.left = randomLeft + '%';
+                continueText.style.transform = 'translate(-50%, -50%)';
+                
+                // Change text color for fun
+                const colors = ['#ff0000', '#ffff00', '#00ffff', '#ff00ff', '#00ff00'];
+                continueText.style.color = colors[Math.floor(Math.random() * colors.length)];
+                
+                // Add some shake effect
+                continueText.style.animation = 'none';
+                setTimeout(() => {
+                  continueText.style.animation = 'glow 1s ease-in-out infinite alternate';
+                }, 100);
+                
+              } else {
+                // Final click - actually work
+                enableAudio();
+                finishLoading();
+                continueText.remove();
+              }
+            };
+            
+            continueText.addEventListener('click', trollClickHandler);
+            
+            // Also add keyboard support for the final click
+            const finalKeyHandler = (e) => {
+              if (clickCount >= maxTrolls) {
+                enableAudio();
+                finishLoading();
+                continueText.remove();
+                document.removeEventListener('keydown', finalKeyHandler);
+              }
+            };
+            
+            document.addEventListener('keydown', finalKeyHandler);
+          }
+        }, 200);
+      }
+
+      // Start game function
+      function startGame() {
+        const gameCanvas = document.getElementById('game-canvas');
+        if (gameCanvas) {
+          gameCanvas.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+
+      // Audio context for autoplay
+      let audioContext = null;
+      let fartSound = null;
+
+      // Enable audio on first user interaction
+      function enableAudio() {
+        if (!audioContext) {
+          audioContext = new (window.AudioContext || window.webkitAudioContext)();
+          fartSound = new Audio('/assets/fart.MP3');
+          fartSound.volume = 1.0;
+        }
+      }
+
+      // View Counter
+      function updateViewCounter() {
+        let views = localStorage.getItem('beradoge-views') || 0;
+        views = parseInt(views) + 1;
+        localStorage.setItem('beradoge-views', views);
+        
+        const counter = document.getElementById('view-count');
+        if (counter) {
+          // Animate counter update
+          let currentViews = parseInt(counter.textContent) || 0;
+          const increment = Math.ceil((views - currentViews) / 10);
+          
+          const updateInterval = setInterval(() => {
+            currentViews += increment;
+            if (currentViews >= views) {
+              currentViews = views;
+              clearInterval(updateInterval);
+            }
+            counter.textContent = currentViews;
+          }, 50);
+        }
+      }
+
+      // Initialize page
+      document.addEventListener('DOMContentLoaded', () => {
+        createStars();
+        simulateLoading();
+        updateViewCounter();
+        
+        // Enable audio on any user interaction
+        document.addEventListener('click', enableAudio, { once: true });
+        document.addEventListener('keydown', enableAudio, { once: true });
+        document.addEventListener('touchstart', enableAudio, { once: true });
+      });
+
+      // Add some interactive effects
+      document.addEventListener('mousemove', (e) => {
+        const stars = document.querySelectorAll('.star');
+        const x = e.clientX / window.innerWidth;
+        const y = e.clientY / window.innerHeight;
+        
+        stars.forEach((star, index) => {
+          const speed = (index % 3 + 1) * 0.5;
+          const xOffset = (x - 0.5) * speed * 20;
+          const yOffset = (y - 0.5) * speed * 20;
+          star.style.transform = `translate(${xOffset}px, ${yOffset}px)`;
+        });
+      });
+    </script>
+  </body>
+</html>
